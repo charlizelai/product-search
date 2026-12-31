@@ -1280,9 +1280,12 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
       <input type="date" id="oosDateFilter" class="category-select" style="max-width:180px;" onchange="onOOSDateChange()">
       <select id="oosSlotFilter" class="category-select" style="max-width:132px; margin-left:8px;" onchange="onOOSSlotChange()">
         <option value="">🚚 全部時段</option>
-        <option value="早">早 10-14</option>
-        <option value="中">中 14-18</option>
-        <option value="晚">晚 18-21</option>
+        <option value="早A1">A 早 10-12</option>
+        <option value="早A2">A 早 12-14</option>
+        <option value="中B1">B 中 14-16</option>
+        <option value="中B2">B 中 16-18</option>
+        <option value="晚C1">C 晚 18-20</option>
+        <option value="晚C2">C 晚 20-22</option>
         <option value="放假">放假</option>
       </select>
       <button type="button" id="btnOOSDateClear" class="tool-btn" onclick="clearOOSDateFilter()" style="display:none; margin-left:8px;">✕ 清除</button>
@@ -1552,9 +1555,12 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
       <div class="order-field-row">
         <span class="order-field-label">派送時段</span>
         <div class="chip-group" id="oosTimeSlotGroup">
-          <button type="button" class="chip-btn slot-early" data-value="早" onclick="selectSlot(this)">早 10-14</button>
-          <button type="button" class="chip-btn slot-mid"   data-value="中" onclick="selectSlot(this)">中 14-18</button>
-          <button type="button" class="chip-btn slot-late"  data-value="晚" onclick="selectSlot(this)">晚 18-21</button>
+          <button type="button" class="chip-btn slot-early" data-value="早A1" onclick="selectSlot(this)">A 早 10-12</button>
+          <button type="button" class="chip-btn slot-early" data-value="早A2" onclick="selectSlot(this)">A 早 12-14</button>
+          <button type="button" class="chip-btn slot-mid"   data-value="中B1" onclick="selectSlot(this)">B 中 14-16</button>
+          <button type="button" class="chip-btn slot-mid"   data-value="中B2" onclick="selectSlot(this)">B 中 16-18</button>
+          <button type="button" class="chip-btn slot-late"  data-value="晚C1" onclick="selectSlot(this)">C 晚 18-20</button>
+          <button type="button" class="chip-btn slot-late"  data-value="晚C2" onclick="selectSlot(this)">C 晚 20-22</button>
         </div>
       </div>
 
@@ -1855,9 +1861,12 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
     <!-- #55 派送時段篩選 -->
     <div class="chip-group" id="oosLogSlotGroup" style="margin-bottom:10px;">
       <button type="button" class="chip-btn" data-value="" onclick="onOOSLogSlot(this)">全部時段</button>
-      <button type="button" class="chip-btn slot-early"   data-value="早"   onclick="onOOSLogSlot(this)">早 10-14</button>
-      <button type="button" class="chip-btn slot-mid"     data-value="中"   onclick="onOOSLogSlot(this)">中 14-18</button>
-      <button type="button" class="chip-btn slot-late"    data-value="晚"   onclick="onOOSLogSlot(this)">晚 18-21</button>
+      <button type="button" class="chip-btn slot-early"   data-value="早A1"   onclick="onOOSLogSlot(this)">A 早 10-12</button>
+      <button type="button" class="chip-btn slot-early"   data-value="早A2"   onclick="onOOSLogSlot(this)">A 早 12-14</button>
+      <button type="button" class="chip-btn slot-mid"     data-value="中B1"   onclick="onOOSLogSlot(this)">B 中 14-16</button>
+      <button type="button" class="chip-btn slot-mid"     data-value="中B2"   onclick="onOOSLogSlot(this)">B 中 16-18</button>
+      <button type="button" class="chip-btn slot-late"    data-value="晚C1"   onclick="onOOSLogSlot(this)">C 晚 18-20</button>
+      <button type="button" class="chip-btn slot-late"    data-value="晚C2"   onclick="onOOSLogSlot(this)">C 晚 20-22</button>
       <button type="button" class="chip-btn slot-holiday" data-value="放假" onclick="onOOSLogSlot(this)">放假</button>
     </div>
 
@@ -1906,9 +1915,12 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
     <div class="field">
       <label>派送時段 <span style="font-size:12px;color:#86868b;font-weight:500;">再撳一次可取消</span></label>
       <div class="chip-group" id="oeSlotGroup">
-        <button type="button" class="chip-btn slot-early" data-value="早" onclick="oeSelectChip(this,'oeSlotGroup')">早 10-14</button>
-        <button type="button" class="chip-btn slot-mid"   data-value="中" onclick="oeSelectChip(this,'oeSlotGroup')">中 14-18</button>
-        <button type="button" class="chip-btn slot-late"  data-value="晚" onclick="oeSelectChip(this,'oeSlotGroup')">晚 18-21</button>
+        <button type="button" class="chip-btn slot-early" data-value="早A1" onclick="oeSelectChip(this,'oeSlotGroup')">A 早 10-12</button>
+        <button type="button" class="chip-btn slot-early" data-value="早A2" onclick="oeSelectChip(this,'oeSlotGroup')">A 早 12-14</button>
+        <button type="button" class="chip-btn slot-mid"   data-value="中B1" onclick="oeSelectChip(this,'oeSlotGroup')">B 中 14-16</button>
+        <button type="button" class="chip-btn slot-mid"   data-value="中B2" onclick="oeSelectChip(this,'oeSlotGroup')">B 中 16-18</button>
+        <button type="button" class="chip-btn slot-late"  data-value="晚C1" onclick="oeSelectChip(this,'oeSlotGroup')">C 晚 18-20</button>
+        <button type="button" class="chip-btn slot-late"  data-value="晚C2" onclick="oeSelectChip(this,'oeSlotGroup')">C 晚 20-22</button>
         <button type="button" class="chip-btn slot-holiday" data-value="放假" onclick="oeSelectChip(this,'oeSlotGroup')">放假</button>
       </div>
     </div>
@@ -2154,7 +2166,7 @@ let brandFilter = '';   // #21：品牌篩選
 let subcatFilter = '';  // #28：細分篩選（讀 I 欄 category_zh）
 // #20：以「單日期」篩選缺貨訂單（不持久化，屬臨時查詢）
 let oosDateFilter = '';   // 'YYYYMMDD'，空 = 不篩選
-let oosSlotFilter = '';   // '早' / '中' / '晚' / '放假'，空 = 不篩選
+let oosSlotFilter = '';   // '早A1'…'晚C2' / '放假'，空 = 不篩選
 let allOOSReports = [];   // _OOS 逐筆記錄（getActiveOOSMap 每件貨只有最新一張單，不夠用）
 let oosDateMatch = {};    // 當次篩選結果：productId -> { tail, timeSlot, orderType, qty, n }
 
@@ -3091,6 +3103,33 @@ function syncTextToPicker() {
   }
 }
 
+var OOS_SLOTS = [
+  { v:'早A1', label:'A 早 10-12', cls:'slot-early', group:'早' },
+  { v:'早A2', label:'A 早 12-14', cls:'slot-early', group:'早' },
+  { v:'中B1', label:'B 中 14-16', cls:'slot-mid',   group:'中' },
+  { v:'中B2', label:'B 中 16-18', cls:'slot-mid',   group:'中' },
+  { v:'晚C1', label:'C 晚 18-20', cls:'slot-late',  group:'晚' },
+  { v:'晚C2', label:'C 晚 20-22', cls:'slot-late',  group:'晚' }
+];
+// 舊資料兼容：「早/中/晚」→ 對應舊三節時段
+function oosSlotMeta(v) {
+  v = String(v || '').trim();
+  for (var i = 0; i < OOS_SLOTS.length; i++) if (OOS_SLOTS[i].v === v) return OOS_SLOTS[i];
+  if (v === '早') return { v:v, label:'早 10-14（舊）', cls:'slot-early', group:'早' };
+  if (v === '中') return { v:v, label:'中 14-18（舊）', cls:'slot-mid',   group:'中' };
+  if (v === '晚') return { v:v, label:'晚 18-21（舊）', cls:'slot-late',  group:'晚' };
+  return null;
+}
+function oosSlotLabel(v) { var m = oosSlotMeta(v); return m ? m.label : v; }
+function oosSlotCls(v)  { var m = oosSlotMeta(v); return m ? m.cls  : '';   }
+// 時段篩選：新值=精確匹配；filter 係「早/中/晚」總組就匹配該組全部時段
+function oosSlotMatch(slotVal, filterVal) {
+  if (!filterVal) return true;
+  if (slotVal === filterVal) return true;
+  var m = oosSlotMeta(filterVal);
+  if (m && m.group === filterVal) return oosSlotMeta(slotVal) && oosSlotMeta(slotVal).group === filterVal;
+  return false;
+}
 function selectSlot(btn) {
   var group = $('oosTimeSlotGroup');
   if (!group) return;
@@ -3252,14 +3291,8 @@ function formatOOSHistory(h, isLatest) {
     orderTags.push('<span class="hist-order-tag">#…' + esc(h.orderTail) + '</span>');
   }
   if (h.timeSlot) {
-    var slotCls = h.timeSlot === '早' ? 'slot-early'
-                : h.timeSlot === '中' ? 'slot-mid'
-                : h.timeSlot === '晚' ? 'slot-late'
-                : '';
-    var slotLabel = h.timeSlot === '早' ? '早 10-14'
-                  : h.timeSlot === '中' ? '中 14-18'
-                  : h.timeSlot === '晚' ? '晚 18-21'
-                  : h.timeSlot;
+    var slotCls = oosSlotCls(h.timeSlot);
+    var slotLabel = oosSlotLabel(h.timeSlot);
     orderTags.push('<span class="hist-order-tag ' + slotCls + '">🕐 ' + esc(slotLabel) + '</span>');
   }
   if (h.orderType) {
@@ -3701,7 +3734,7 @@ function buildOOSDateMatch() {
     if (oosDateFilter && String(r.orderDate || '').trim() !== oosDateFilter) return;
 
     var slot = String(r.timeSlot || '').trim();
-    if (oosSlotFilter && slot !== oosSlotFilter) return;
+    if (!oosSlotMatch(slot, oosSlotFilter)) return;
 
     var pid  = String(r.productId || '').trim();
     var tail = String(r.orderTail || '').trim();
@@ -5392,8 +5425,7 @@ function oosLogItemHtml(r, showDate) {
   // #55：送貨時段／單類型一直顯示（唔好淨係靠分組標題）
   var sl = String(r.timeSlot || '').trim();
   if (sl) {
-    var slLabel = sl === '早' ? '早 10-14' : sl === '中' ? '中 14-18'
-                : sl === '晚' ? '晚 18-21' : sl;
+    var slLabel = oosSlotLabel(sl);
     meta.push('🕐 ' + slLabel);
   }
   var ot = String(r.orderType || '').trim();
@@ -6710,10 +6742,7 @@ function renderCard(d) {
       oosOrderTags.push('<span class="oos-order-tag">#…' + esc(d._oos_orderTail) + '</span>');
     }
     if (d._oos_timeSlot) {
-      var slotLabel = d._oos_timeSlot === '早' ? '早 10-14'
-                    : d._oos_timeSlot === '中' ? '中 14-18'
-                    : d._oos_timeSlot === '晚' ? '晚 18-21'
-                    : d._oos_timeSlot;
+      var slotLabel = oosSlotLabel(d._oos_timeSlot);
       oosOrderTags.push('<span class="oos-order-tag">🕐 ' + esc(slotLabel) + '</span>');
     }
     if (d._oos_orderType) {
