@@ -5424,7 +5424,7 @@ function oosLogItemHtml(r, showDate) {
   // #91：右邊 1cm 縮圖，撳落彈大圖
   var imgUrl = oosImgUrl(r.productId);
   var thumbHtml = imgUrl
-    ? '<img class="oi-thumb" src="' + escAttr(imgUrl) + '" alt="" loading="lazy" ' +
+    ? '<img class="oi-thumb" src="' + escAttr(imgUrl) + '" alt="" loading="lazy" decoding="async" ' +
       'referrerpolicy="no-referrer" onclick="event.stopPropagation();openLightbox(\'' +
       escAttr(r.productId) + '\')">'
     : '<div class="oi-thumb empty">📦</div>';
@@ -5959,6 +5959,20 @@ function barcodeMatches(barcodeStr, term) {
   return false;
 }
 
+var _searchIdx = null;   // 預先建好嘅小寫搜尋字串（效能最佳化：避免每次搜尋重建）
+function buildSearchIndex() {
+  _searchIdx = new Array(allData.length);
+  for (var i = 0; i < allData.length; i++) {
+    var d = allData[i];
+    _searchIdx[i] = [
+      d.id, d.barcode, d.sku, d.name, d.name_zh, d.brand, d.category_en, d.category_zh, d.description,
+      d.temp_location, d.combine, d.warehouse, d.island,
+      d.aisle, d.crosslane, d.shelfnumber, d.floor
+    ].map(function(v) { return v == null ? '' : String(v); })
+     .join(' ')
+     .toLowerCase();
+  }
+}
 function productMatchesTerm(d, term) {
   // #32：「只搜 SKU」模式 —— 只比對 Y 欄（sku），其他欄位一概唔參與
   if (skuOnly) {
@@ -5966,13 +5980,12 @@ function productMatchesTerm(d, term) {
   }
   if (barcodeMatches(d.barcode, term)) return true;
   if (barcodeOnly) return false;
-  var searchable = [
-    d.id, d.barcode, d.sku, d.name, d.name_zh, d.brand, d.category_en, d.category_zh, d.description,
-    d.temp_location, d.combine, d.warehouse, d.island,
-    d.aisle, d.crosslane, d.shelfnumber, d.floor
-  ].map(function(v) { return v == null ? '' : String(v); })
-   .join(' ')
-   .toLowerCase();
+  var searchable = (_searchIdx && _searchIdx[d._idx] !== undefined)
+    ? _searchIdx[d._idx]
+    : [d.id, d.barcode, d.sku, d.name, d.name_zh, d.brand, d.category_en, d.category_zh, d.description,
+       d.temp_location, d.combine, d.warehouse, d.island,
+       d.aisle, d.crosslane, d.shelfnumber, d.floor]
+      .map(function(v) { return v == null ? '' : String(v); }).join(' ').toLowerCase();
   if (searchable.indexOf(term) >= 0) return true;
   if (/^\d+$/.test(term) && term.length >= 3) {
     var digitFields = [d.id, d.shelfnumber];
@@ -6358,10 +6371,12 @@ async function backgroundRefresh() {
 function applyProducts(data) {
   var previewMap = {};
   allData.forEach(function(d) { if (d._preview) previewMap[d.id] = d._preview; });
-  allData = data.map(function(d) {
+  allData = data.map(function(d, i) {
     if (previewMap[d.id]) d._preview = previewMap[d.id];
+    d._idx = i;
     return d;
   });
+  buildSearchIndex();   // 效能：資料載入時一次過建索引
   _catSuspectMap = null;        // #45：資料換咗，重新掃描分類待修
   _catSuggestList = null;
   searchMode = 'text';
@@ -6580,13 +6595,33 @@ function render() {
     return;
   }
 
+  // ⚡效能優化 2：分批渲染 —— 先畫頭 24 張即可交互，其餘分批貼上，
+  // 避免一次過建 100 張卡俴住主工緒。
   var MAX = 100;
-  var html = filtered.slice(0, MAX).map(function(d) { return renderCard(d); }).join('');
+  var BATCH = 24;
+  var listEl = $('list');
+  if (render._stop) { (window.cancelIdleCallback || clearTimeout)(render._stop); render._stop = null; }
+  var slice = filtered.slice(0, MAX);
+  var first = slice.slice(0, BATCH);
+  listEl.innerHTML = first.map(function(d) { return renderCard(d); }).join('');
   if (filtered.length > MAX) {
-    html += '<div class="loading">還有 ' + (filtered.length - MAX) + ' 項，請縮小搜尋範圍</div>';
+    listEl.insertAdjacentHTML('beforeend', '<div class="loading">還有 ' + (filtered.length - MAX) + ' 項，請縮小搜字範圍</div>');
   }
-  $('list').innerHTML = html;
   updateCatBulkBar();     // #45：登入狀態／篩選改變後都要重算
+  if (slice.length <= BATCH) return;
+  var pos = BATCH;
+  var raf = window.requestIdleCallback || function(f) { return setTimeout(f, 40); };
+  function next() {
+    var chunk = slice.slice(pos, pos + BATCH);
+    if (!chunk.length) { render._stop = null; return; }
+    var tmp = document.createElement('div');
+    tmp.innerHTML = chunk.map(function(d) { return renderCard(d); }).join('');
+    var more = listEl.querySelector('.loading:last-child');
+    while (tmp.firstChild) listEl.insertBefore(tmp.firstChild, more || null);
+    pos += BATCH;
+    render._stop = raf(next);
+  }
+  render._stop = raf(next);
 }
 
 function renderCard(d) {
@@ -6776,7 +6811,7 @@ function renderCard(d) {
 
   return '<div class="' + cardClass + '">' +
     '<div class="card-main">' +
-      '<img class="' + imgClass + '" src="' + imgSrc + '" loading="lazy" referrerpolicy="no-referrer"' +
+      '<img class="' + imgClass + '" src="' + imgSrc + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
         imgClickAttr +
         ' onerror="this.onerror=null;this.src=\'' + noImg + '\'">' +
       '<div class="info">' +
