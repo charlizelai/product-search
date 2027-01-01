@@ -1561,6 +1561,9 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
           <button type="button" class="chip-btn slot-mid"   data-value="中B16-18" onclick="selectSlot(this)">B 中 16-18</button>
           <button type="button" class="chip-btn slot-late"  data-value="晚C18-20" onclick="selectSlot(this)">C 晚 18-20</button>
           <button type="button" class="chip-btn slot-late"  data-value="晚C20-22" onclick="selectSlot(this)">C 晚 20-22</button>
+          <button type="button" class="chip-btn slot-early" data-value="早A10-14" onclick="selectSlot(this)">A 早 10-14</button>
+          <button type="button" class="chip-btn slot-mid" data-value="中B14-18" onclick="selectSlot(this)">B 中 14-18</button>
+          <button type="button" class="chip-btn slot-late" data-value="晚C18-22" onclick="selectSlot(this)">C 晚 18-22</button>
         </div>
       </div>
 
@@ -1867,6 +1870,9 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
       <button type="button" class="chip-btn slot-mid"     data-value="中B16-18"   onclick="onOOSLogSlot(this)">B 中 16-18</button>
       <button type="button" class="chip-btn slot-late"    data-value="晚C18-20"   onclick="onOOSLogSlot(this)">C 晚 18-20</button>
       <button type="button" class="chip-btn slot-late"    data-value="晚C20-22"   onclick="onOOSLogSlot(this)">C 晚 20-22</button>
+      <button type="button" class="chip-btn slot-early" data-value="早A10-14" onclick="onOOSLogSlot(this)">A 早 10-14</button>
+      <button type="button" class="chip-btn slot-mid" data-value="中B14-18" onclick="onOOSLogSlot(this)">B 中 14-18</button>
+      <button type="button" class="chip-btn slot-late" data-value="晚C18-22" onclick="onOOSLogSlot(this)">C 晚 18-22</button>
       <button type="button" class="chip-btn slot-holiday" data-value="放假" onclick="onOOSLogSlot(this)">放假</button>
     </div>
 
@@ -1921,6 +1927,9 @@ h1 { margin: 0 0 14px; font-size: 24px; font-weight: 700; text-align: center; }
         <button type="button" class="chip-btn slot-mid"   data-value="中B16-18" onclick="oeSelectChip(this,'oeSlotGroup')">B 中 16-18</button>
         <button type="button" class="chip-btn slot-late"  data-value="晚C18-20" onclick="oeSelectChip(this,'oeSlotGroup')">C 晚 18-20</button>
         <button type="button" class="chip-btn slot-late"  data-value="晚C20-22" onclick="oeSelectChip(this,'oeSlotGroup')">C 晚 20-22</button>
+        <button type="button" class="chip-btn slot-early" data-value="早A10-14" onclick="oeSelectChip(this,'oeSlotGroup')">A 早 10-14</button>
+        <button type="button" class="chip-btn slot-mid" data-value="中B14-18" onclick="oeSelectChip(this,'oeSlotGroup')">B 中 14-18</button>
+        <button type="button" class="chip-btn slot-late" data-value="晚C18-22" onclick="oeSelectChip(this,'oeSlotGroup')">C 晚 18-22</button>
         <button type="button" class="chip-btn slot-holiday" data-value="放假" onclick="oeSelectChip(this,'oeSlotGroup')">放假</button>
       </div>
     </div>
@@ -3109,7 +3118,10 @@ var OOS_SLOTS = [
   { v:'中B14-16', label:'B 中 14-16', cls:'slot-mid',   group:'中' },
   { v:'中B16-18', label:'B 中 16-18', cls:'slot-mid',   group:'中' },
   { v:'晚C18-20', label:'C 晚 18-20', cls:'slot-late',  group:'晚' },
-  { v:'晚C20-22', label:'C 晚 20-22', cls:'slot-late',  group:'晚' }
+  { v:'晚C20-22', label:'C 晚 20-22', cls:'slot-late',  group:'晚' },
+  { v:'早A10-14', label:'A 早 10-14', cls:'slot-early', group:'早' },
+  { v:'中B14-18', label:'B 中 14-18', cls:'slot-mid',   group:'中' },
+  { v:'晚C18-22', label:'C 晚 18-22', cls:'slot-late',  group:'晚' }
 ];
 // 舊資料兼容：「早A1/早A2/中B1/中B2/晚C1/晚C2」→ 新值；「早/中/晚」→ 舊三節時段
 function oosSlotMeta(v) {
