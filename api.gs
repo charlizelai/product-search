@@ -1851,7 +1851,7 @@ function updateOOSRecord(body) {
   }
   if (f.timeSlot !== undefined) {
     var s = safeStr(f.timeSlot).trim();
-    if (s && ['早A10-12','早A12-14','中B14-16','中B16-18','晚C18-20','晚C20-22','早','中','晚','放假'].indexOf(s) < 0) return { error: '派送時段需為 A 早(10-12/12-14) / B 中(14-16/16-18) / C 晚(18-20/20-22) / 放假' };
+    if (s && ['早A10-12','早A12-14','中B14-16','中B16-18','晚C18-20','晚C20-22','早A10-14','中B14-18','晚C18-22','早','中','晚','放假'].indexOf(s) < 0) return { error: '派送時段需為 A 早(10-12/12-14) / B 中(14-16/16-18) / C 晚(18-20/20-22) / 放假' };
     out[OOS_COL_SLOT] = s;
   }
   if (f.orderType !== undefined) {
@@ -2205,7 +2205,7 @@ function saveOrderTotals(body) {
   if (!/^\d{8}$/.test(date)) return { error: '日期格式需為 YYYYMMDD（8 位數字）' };
   if (!tail) return { error: '請填單號尾（件數係跟單號走）' };
   if (!/^\d{1,4}$/.test(tail)) return { error: '單號尾需為 1~4 位數字' };
-  if (slot && ['早A10-12','早A12-14','中B14-16','中B16-18','晚C18-20','晚C20-22','早','中','晚','放假'].indexOf(slot) < 0) return { error: '派送時段需為 A 早(10-12/12-14) / B 中(14-16/16-18) / C 晚(18-20/20-22) / 放假' };
+  if (slot && ['早A10-12','早A12-14','中B14-16','中B16-18','晚C18-20','晚C20-22','早A10-14','中B14-18','晚C18-22','早','中','晚','放假'].indexOf(slot) < 0) return { error: '派送時段需為 A 早(10-12/12-14) / B 中(14-16/16-18) / C 晚(18-20/20-22) / 放假' };
   if (type && ['O2O','CNC','B2B'].indexOf(type) < 0) return { error: '單類型需為 O2O / CNC / B2B' };
 
   var c = isObj(body.counts) ? body.counts : {};
@@ -2686,7 +2686,7 @@ function reportOOS(body) {
   if (orderTail && !/^\d{1,4}$/.test(orderTail)) {
     return {error: '單號尾需為 1~4 位數字'};
   }
-  if (timeSlot && ['早A10-12','早A12-14','中B14-16','中B16-18','晚C18-20','晚C20-22','早','中','晚','放假'].indexOf(timeSlot) < 0) {
+  if (timeSlot && ['早A10-12','早A12-14','中B14-16','中B16-18','晚C18-20','晚C20-22','早A10-14','中B14-18','晚C18-22','早','中','晚','放假'].indexOf(timeSlot) < 0) {
     return {error: '派送時段需為 A 早(10-12/12-14) / B 中(14-16/16-18) / C 晚(18-20/20-22) / 放假'};
   }
   if (orderType && ['O2O','CNC','B2B'].indexOf(orderType) < 0) {
